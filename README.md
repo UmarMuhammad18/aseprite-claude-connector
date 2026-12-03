@@ -2,12 +2,11 @@
 
 **Let Claude draw in your open Aseprite, see what it drew, and put the art straight into your Godot or Unity project.**
 
-<p align="center"><img src="docs/showcase/dusk-castle.gif" width="960" alt="An animated pixel-art landscape at dusk: a knight by a campfire on a cliff, looking across a lake at a castle against the setting sun"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/UmarMuhammad18/aseprite-claude-connector/main/docs/showcase/mountains.png" width="960" alt="A pixel-art panorama of snow-capped mountains under a grey sky, with a dark pine forest catching late sunlight in the foreground"></p>
 
-<p align="center"><sub>Painted and animated by Claude through this server. 480×270, 16 layers, a 24-frame loop.<br>
-The sky and its drifting clouds, the mountains, the lake, the mist, the fire and its light each come from one tool call:<br>
-<code>paint_sky</code>, <code>paint_mountains</code>, <code>reflect_in_water</code>, <code>add_mist</code>, <code>add_fire</code>, <code>add_glow</code>.
-The castle, knight, pines, tent, and small details such as the stars, smoke and fireflies were drawn with <code>run_lua</code>. No image was imported.</sub></p>
+<p align="center"><sub>Made by Claude from a photo, through this server. 480×130, 27 colours.<br>
+<code>pixelate_reference</code> turned the photo into pixels, <code>clean_pixel_art</code> made them read as drawn,
+and <code>compare_to_reference</code> checked the result against the photo (shape score 94/100).</sub></p>
 
 [![PyPI](https://img.shields.io/pypi/v/aseprite-claude-connector)](https://pypi.org/project/aseprite-claude-connector/)
 [![CI](https://img.shields.io/github/actions/workflow/status/UmarMuhammad18/aseprite-claude-connector/ci.yml?label=CI)](https://github.com/UmarMuhammad18/aseprite-claude-connector/actions/workflows/ci.yml)
@@ -92,21 +91,21 @@ Each of these is an AI agent driving a **live** Aseprite canvas through the MCP 
 
 <table>
 <tr>
-<td align="center"><img src="docs/demo.gif" width="240" alt="Isometric machine build"><br><sub><b>Isometric primitives</b><br>iso box → recessed port → tank → outline</sub></td>
-<td align="center"><img src="docs/demo-drawing.gif" width="240" alt="Drawing suite"><br><sub><b>Drawing suite</b><br>rect · dithered gradient · ellipse · circle · dither · outline</sub></td>
-<td align="center"><img src="docs/demo-shading.gif" width="240" alt="Palette ramp-walk shading"><br><sub><b>Ramp-walk shading</b><br>flat fill → volumetric, along a hand-ordered palette</sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/UmarMuhammad18/aseprite-claude-connector/main/docs/demo.gif" width="240" alt="Isometric machine build"><br><sub><b>Isometric primitives</b><br>iso box → recessed port → tank → outline</sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/UmarMuhammad18/aseprite-claude-connector/main/docs/demo-drawing.gif" width="240" alt="Drawing suite"><br><sub><b>Drawing suite</b><br>rect · dithered gradient · ellipse · circle · dither · outline</sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/UmarMuhammad18/aseprite-claude-connector/main/docs/demo-shading.gif" width="240" alt="Palette ramp-walk shading"><br><sub><b>Ramp-walk shading</b><br>flat fill → volumetric, along a hand-ordered palette</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="docs/demo-tilemap.gif" width="240" alt="Tilemap editing"><br><sub><b>Tilemaps</b><br>tileset drawn tile by tile → map laid out row by row</sub></td>
-<td align="center"><img src="docs/demo-stamp.gif" width="240" alt="Stamp painting"><br><sub><b>Stamp painting</b><br>one flower drawn once → scattered along an arc, one undo</sub></td>
-<td align="center"><img src="docs/bridge-panel.png" width="240" alt="The Claude Bridge panel in Aseprite"><br><sub><b>The bridge panel</b><br>live status, activity log, a Pause toggle — in Aseprite</sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/UmarMuhammad18/aseprite-claude-connector/main/docs/demo-tilemap.gif" width="240" alt="Tilemap editing"><br><sub><b>Tilemaps</b><br>tileset drawn tile by tile → map laid out row by row</sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/UmarMuhammad18/aseprite-claude-connector/main/docs/demo-stamp.gif" width="240" alt="Stamp painting"><br><sub><b>Stamp painting</b><br>one flower drawn once → scattered along an arc, one undo</sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/UmarMuhammad18/aseprite-claude-connector/main/docs/bridge-panel.png" width="240" alt="The Claude Bridge panel in Aseprite"><br><sub><b>The bridge panel</b><br>live status, activity log, a Pause toggle — in Aseprite</sub></td>
 </tr>
 </table>
 
 And the part no headless server can do — the agent asking **you**, inside your editor
 (a real screen capture, not a mockup):
 
-<p align="center"><img src="docs/dialog-in-editor.png" width="560" alt="An MCP-driven approval dialog inside Aseprite"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/UmarMuhammad18/aseprite-claude-connector/main/docs/dialog-in-editor.png" width="560" alt="An MCP-driven approval dialog inside Aseprite"></p>
 
 ## A full set, one live session
 
@@ -116,13 +115,13 @@ finished with an in-editor approval dialog. The `.aseprite` sources are in
 [`examples/showcase/`](examples/showcase/); open them and Ctrl-Z backwards
 through the build.
 
-<p align="center"><img src="docs/showcase/showcase-sheet.png" width="832" alt="Assembled showcase sheet: iso building, tilemap, motion-QA renders, beacon pulse strip"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/UmarMuhammad18/aseprite-claude-connector/main/docs/showcase/showcase-sheet.png" width="832" alt="Assembled showcase sheet: iso building, tilemap, motion-QA renders, beacon pulse strip"></p>
 
 <table>
 <tr>
-<td align="center"><img src="docs/showcase/refinery.png" width="256" alt="Isometric refinery blockout"><br><sub><b>Iso blockout, QA'd</b><br>face polygons → recessed port · ramp + palette-locked shading · rivets stamped in one undo · <code>qa_sweep</code> 4/4</sub></td>
-<td align="center"><img src="docs/showcase/beacon-pulse.gif" width="192" alt="Beacon pulse animation"><br><sub><b>Beacon pulse</b><br>additive glow · eased <code>tween_cel_opacity</code> loop · tagged + timed</sub></td>
-<td align="center"><img src="docs/showcase/drone-dash.gif" width="288" alt="Drone dash animation"><br><sub><b>Drone dash</b><br><code>tween_frames</code> smoothstep · <code>smear_frame</code> streak · endpoints verified with <code>frame_diff</code></sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/UmarMuhammad18/aseprite-claude-connector/main/docs/showcase/refinery.png" width="256" alt="Isometric refinery blockout"><br><sub><b>Iso blockout, QA'd</b><br>face polygons → recessed port · ramp + palette-locked shading · rivets stamped in one undo · <code>qa_sweep</code> 4/4</sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/UmarMuhammad18/aseprite-claude-connector/main/docs/showcase/beacon-pulse.gif" width="192" alt="Beacon pulse animation"><br><sub><b>Beacon pulse</b><br>additive glow · eased <code>tween_cel_opacity</code> loop · tagged + timed</sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/UmarMuhammad18/aseprite-claude-connector/main/docs/showcase/drone-dash.gif" width="288" alt="Drone dash animation"><br><sub><b>Drone dash</b><br><code>tween_frames</code> smoothstep · <code>smear_frame</code> streak · endpoints verified with <code>frame_diff</code></sub></td>
 </tr>
 </table>
 
@@ -131,7 +130,7 @@ caught a motion tween the eye missed — every cel displaced by its image origin
 and clipping at the canvas edge. One transaction fixed it; the same diff
 re-verified it:
 
-<p align="center"><img src="docs/showcase/drone-onion.png" width="288" alt="Onion-skin composite of the drone flight arc"><br><sub><code>render_onion_composite</code> — earlier frames red, later frames blue, the whole arc in one image</sub></p>
+<p align="center"><img src="https://raw.githubusercontent.com/UmarMuhammad18/aseprite-claude-connector/main/docs/showcase/drone-onion.png" width="288" alt="Onion-skin composite of the drone flight arc"><br><sub><code>render_onion_composite</code> — earlier frames red, later frames blue, the whole arc in one image</sub></p>
 
 The sheet's ten slices went to Unity in one action —
 [`examples/showcase/unity/`](examples/showcase/unity/) has the atlas PNG and its

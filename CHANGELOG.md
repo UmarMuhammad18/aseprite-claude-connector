@@ -12,6 +12,8 @@ day; set `ASEPRITE_MCP_NO_UPDATE_CHECK=1` to disable). To upgrade:
 
 ## [Unreleased]
 
+## [0.5.1] — 2026-12-03
+
 ### Fixed
 
 - `aseprite-claude-connector --help` and `--version` now answer and exit. Before, any
@@ -22,6 +24,9 @@ day; set `ASEPRITE_MCP_NO_UPDATE_CHECK=1` to disable). To upgrade:
 
 - CI now tests Python 3.14 as well, pins the ruff version it lints with, and gives
   every workflow a read-only token.
+- The README opens with a new picture: a mountain panorama made from a photo with
+  `pixelate_reference`, `clean_pixel_art`, and `compare_to_reference`. Its images
+  now link to GitHub by full URL, so they also show on PyPI.
 
 ## [0.5.0] — 2026-11-19
 
@@ -344,7 +349,8 @@ tell you when it's out of date.
 - Art-QA sweep: size/grid/palette checks plus transparent sticker-padding
   measurement.
 
-[Unreleased]: https://github.com/UmarMuhammad18/aseprite-claude-connector/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/UmarMuhammad18/aseprite-claude-connector/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/UmarMuhammad18/aseprite-claude-connector/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/UmarMuhammad18/aseprite-claude-connector/releases/tag/v0.5.0
 [0.4.0]: https://github.com/UmarMuhammad18/aseprite-claude-connector/releases/tag/v0.4.0
 [0.3.0]: https://github.com/UmarMuhammad18/aseprite-claude-connector/releases/tag/v0.3.0
